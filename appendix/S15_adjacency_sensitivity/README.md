@@ -69,7 +69,7 @@ probabilities of the reference specification are checked against its output.
 ## Inputs
 
 - Per-site building tables of `main/01_features` (`products.features_gpkg`): `uID`, `label` and the 25 indicators.
-- Footprints and tessellation cells of `main/01_features/02_tessellation.py` (`<site>_buildings_tessellated.gpkg`, `<site>_tessellation.gpkg`), for the footprint-contiguity ratio.
+- Footprints and tessellation cells of `main/01_features/02_tessellation.py` (`<site>_buildings_tessellated.gpkg`, `<site>_tessellation.gpkg`; distributed with the per-building data, `main/01_features/extraction/README.md`), for the footprint-contiguity ratio.
 - Signed distance to the official 2013 favela boundary (`products.signed_distance`, `main/01_features/05_signed_distance.py`).
 - Optional: out-of-fold predictions of `main/02_classification` (`products.oof_predictions`), for the check of the reference specification.
 

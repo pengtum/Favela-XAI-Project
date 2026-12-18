@@ -1,6 +1,7 @@
 # Analysis environment (Python 3.12): the versions with which the analyses were
 # run and verified. The per-building indicator table distributed with the paper
-# was computed with momepy 0.8 (README, Installation).
+# was computed with momepy 0.8.1; that extraction environment is fixed in
+# main/01_features/extraction/requirements-extraction.txt (README, Installation).
 # The indicator code uses the momepy functional API with libpysal graphs.
 # OpenStreetMap streets are downloaded in a separate environment
 # (environment-download.yml) and read here from the cached GeoPackages.

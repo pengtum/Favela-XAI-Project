@@ -277,7 +277,8 @@ signed_distance:
   polygon_search_pad_m: 300   # polygons intersecting the site's building extent + 300 m
   # false = edges of the individual 2013 polygons (an edge shared by two
   # adjacent favela polygons counts as boundary); true = boundary of the
-  # dissolved union (the interface between favela and non-favela ground).
+  # dissolved union (the interface between favela and non-favela ground);
+  # appendix/S13_boundary_robustness/09_dissolved_boundary.py compares the two.
   # Used by every boundary analysis (Fig. 2c, ED Fig. 1, SI Table S4, the
   # blocked error rates of Results 2.1 and SI S5/S12, Fig. 4, SI Table S5,
   # SI Fig. S6, SI S6.1, S13, S14, S15 and SI Table S19).

@@ -1,19 +1,21 @@
 # appendix/S13_boundary_robustness: robustness of the boundary analyses
 
-Three checks of the boundary profiles of main-text Figure 4 (Supplementary
+Checks of the boundary profiles of main-text Figure 4 (Supplementary
 Section S13): whether the transition moves with the official 2013 boundary
 (twenty randomly shifted boundaries, label-step and within-class controls),
 whether it is visible in the raw indicators as well as in the attributions, and
-whether it depends on buildings that sit on the line or on the exact position
-of the polygons. Buildings, labels, indicators and the attributions of the main
-per-site model are held fixed; nothing is refitted.
+whether it depends on buildings that sit on the line, on the exact position
+of the polygons or on edges shared by adjacent favela polygons. Buildings,
+labels, indicators and the attributions of the main per-site model are held
+fixed; nothing is refitted.
 
 ## Manuscript items
 
 * Extended Data Fig. 5, shifted boundaries and label controls: 05 (data), 07 (figure).
 * Supplementary Fig. S22, raw-indicator and SHAP boundary profiles: 03 (data), 04 (figure).
 * Supplementary Table S17, sensitivity of the sign-change distance x0: 01, 02, 06 (data), 08 (table).
-* Values in SI Section S13: printed at the end of 01, 03, 05 and 08.
+* Shared edges of adjacent favela polygons (text of SI Section S13): 09.
+* Values in SI Section S13: printed at the end of 01, 03, 05, 08 and 09.
 
 ## Main results
 
@@ -33,6 +35,10 @@ per-site model are held fixed; nothing is refitted.
   +0.8 to +6.6 m (mean interbuilding distance, adjacency, perimeter wall),
   +0.4 to +1.2 m (squareness) and −6.5 to −5.4 m (average weighted distance);
   polygon shifts of 2.5 to 10 m change |ΔS| by at most 0.11 (02, 06, 08).
+* Shared polygon edges: measured to the outline of the dissolved polygons, the
+  distance changes for 325 buildings; the misclassification rate within 6 m is
+  26.9% (26.8% as analysed) and x0 moves by at most 0.02 m for the five leading
+  and 0.10 m for the fourteen resolved indicators (09).
 
 ## Run order
 
@@ -48,6 +54,7 @@ python appendix/S13_boundary_robustness/05_shifted_boundaries.py           # rea
 python appendix/S13_boundary_robustness/06_polygon_shifts.py               # rigid and per-polygon shifts of 2.5, 5, 10 m
 python appendix/S13_boundary_robustness/07_figure_ED5_shifted_boundaries.py  # Extended Data Fig. 5
 python appendix/S13_boundary_robustness/08_table_S17_x0_sensitivity.py     # Supplementary Table S17
+python appendix/S13_boundary_robustness/09_dissolved_boundary.py           # distance to the dissolved polygon outline
 ```
 
 `robustness_common.py` holds the shared helpers (profile conventions, raw

@@ -21,8 +21,9 @@ Contents
 * ``table_s2_body``: the body of SI Table S2 generated from the registry.
 
 The indicator code uses the momepy functional API with libpysal graphs. The
-per-building indicator table of the analysis was computed with momepy 0.8
-(Methods 4.14; README, Installation). Later momepy releases (0.11, the version
+per-building indicator table of the analysis was computed with momepy 0.8.1 in
+the environment of main/01_features/extraction (Methods, Software and
+reproducibility; SI Section S1). Later momepy releases (0.11, the version
 in environment.yml, for example) simplify the tessellation cells by default,
 which changes the cells and the indicators computed on them.
 """

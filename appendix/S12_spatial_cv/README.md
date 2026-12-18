@@ -29,7 +29,7 @@ Main results (both scoring criteria, site-bootstrap 95% intervals):
 
 * Balanced accuracy 0.645 (0.584-0.714, nine sites) for the primary design (250 m blocks, 200 m buffer) against 0.895 for a random 80/20 split; held-out favela component 0.651 without a buffer and 0.629 with the 200 m buffer; pooled leave-site-out 0.695 (step 05).
 * Spearman's rho between the out-of-fold and the main-text site rankings: 0.871, 0.901 and 0.854 for 250, 500 and 1,000 m blocks with the 200 m buffer, against 0.924 for the split-refit null (step 11).
-* The three leading indicators keep their direction in 74 of 81 site-indicator-placement combinations (step 12).
+* The three leading indicators keep their direction in 74 of 81 site-indicator-placement combinations and the five leading ones in 123 of 135, both directions taken over the same retained favela buildings (step 12).
 
 Steps 05, 07, 09 and 11-14 also write the values quoted in the text and captions to `in_text_numbers.txt` or `*caption_numbers.txt`. The blocked boundary error rates (Results 2.1, SI S5) use the same fold maker and are computed in `main/02_classification/05_blocked_error_rates.py`.
 

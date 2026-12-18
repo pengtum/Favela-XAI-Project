@@ -1,0 +1,44 @@
+# Environment in which the 25 indicators of the analysis were extracted from the
+# footprints (Methods, Software and reproducibility; SI Section S1). Python 3.12.
+# The versions of the geometry stack are those recorded when the indicators were
+# computed. Kept apart from the analysis environment (environment.yml): newer
+# momepy, libpysal and shapely versions draw slightly different tessellation cells.
+#
+#   python3.12 -m venv extraction-env
+#   extraction-env/bin/pip install -r main/01_features/extraction/requirements-extraction.txt
+#
+# geometry stack
+momepy==0.8.1
+libpysal==4.12.1
+shapely==2.0.6
+geopandas==0.14.4
+fiona==1.10.1
+pyproj==3.6.1
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.14.1
+networkx==3.3
+packaging==23.2
+tqdm==4.66.5
+# configuration file reader of favela_xai
+PyYAML==6.0.2
+# dependencies of the packages above
+attrs==23.1.0
+beautifulsoup4==4.12.3
+certifi==2024.8.30
+charset-normalizer==3.3.2
+click==8.1.7
+click-plugins==1.1.1
+cligj==0.7.2
+idna==3.8
+joblib==1.4.2
+platformdirs==4.2.2
+python-dateutil==2.9.0.post0
+pytz==2024.1
+requests==2.32.3
+scikit-learn==1.5.2
+six==1.16.0
+soupsieve==2.5
+threadpoolctl==3.5.0
+tzdata==2024.2
+urllib3==2.2.2

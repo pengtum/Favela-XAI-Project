@@ -41,6 +41,12 @@ python main/01_features/08_figure1_study_area.py      # Fig. 1a study-area map
 python main/01_features/09_figure1_example_maps.py    # Fig. 1a input map and Fig. 1c indicator maps
 ```
 
+The analysed indicator values were extracted with the library versions of
+`extraction/requirements-extraction.txt`; `extraction/check_extraction.py`
+regenerates the cells and the indicators in that environment, or recomputes the
+indicators from the distributed cells, and compares them with the values as
+analysed (`extraction/README.md`).
+
 Scripts 01-03 accept `--sites <key> ...`; 04 and 05 need all sites. 06 needs
 no input data. Without the tile cache of 07, 08 draws the municipal outline
 only. `figure1_common.py` holds helpers of 07-09.

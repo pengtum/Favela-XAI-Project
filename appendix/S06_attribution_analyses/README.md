@@ -44,7 +44,8 @@ python appendix/S06_attribution_analyses/08_adjacency_components.py      # SI S3
 ```
 
 Script 08 reads the tessellation cells written by `main/01_features/02_tessellation.py`
-(`outputs/main/01_features/<site>_tessellation.gpkg`). Where those files are absent, for example when only
+(`outputs/main/01_features/<site>_tessellation.gpkg`); the cells of the analysis are distributed with the
+per-building data (`main/01_features/extraction/README.md`). Where those files are absent, for example when only
 the per-building tables of `main/01_features` are at hand, it regenerates the cells from the analysed
 footprints with `favela_xai.features.tessellate` (settings `tessellation.*`); `--regenerate_cells` does so
 even where the files exist. The site table records which cells were used. With regenerated cells the ten

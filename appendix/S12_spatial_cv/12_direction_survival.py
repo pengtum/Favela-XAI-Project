@@ -3,17 +3,20 @@
 Manuscript items: the direction-survival values of SI S12 'Stability of the
 attributions': the three leading indicators keep their main-text sign in 74 of 81
 site-indicator-placement combinations (site mean 0.91, 0.84-0.98), the five leading
-indicators in 124 of 135 (0.92, 0.84-0.98), and the indicators in which the mismatches
+indicators in 123 of 135 (0.91, 0.83-0.98), and the indicators in which the mismatches
 occur.
 
 Direction of indicator j in a site = sign of Spearman's correlation, over favela
 buildings, between the raw indicator value and its SHAP value (positive SHAP = toward
-favela). Main-text direction: SHAP of the main per-site model over all favela buildings
-of the site. Refit direction: out-of-fold SHAP of the primary design (250 m blocks,
-200 m buffer, three grid placements; step 10) over the favela buildings explained by
-folds that pass the first scoring criterion. Leading indicators: the k largest mean
-|SHAP| of the main-text model over the site's favela buildings
-(``appendix_S12_spatial_cv.ranking.direction_top_k``). A site x placement is scored
+favela). Both directions of a site x placement are taken over the same buildings, the
+favela buildings explained by the folds that pass the first scoring criterion:
+main-text direction from the SHAP of the main per-site model, refit direction from the
+out-of-fold SHAP of the primary design (250 m blocks, 200 m buffer, three grid
+placements; step 10). A difference in sign therefore reflects the refitted model and not
+a change in the buildings compared. Leading indicators: the k largest mean |SHAP| of the
+main-text model over all favela buildings of the site, the same set for every placement
+(``appendix_S12_spatial_cv.ranking.direction_top_k``). The main-text correlation over
+all favela buildings is written as well (rho_main_all_favela). A site x placement is scored
 when the explained favela buildings are at least half of the site's (second
 criterion); per site the mean over its scored placements; across sites the mean with a
 site-bootstrap 95% interval (2,000 resamples).
@@ -57,7 +60,7 @@ for site in cfg.sites:
     mean_abs = np.abs(main[fav_all]).mean(0)
     rank_main = np.empty(len(FE), int)
     rank_main[np.argsort(-mean_abs)] = np.arange(1, len(FE) + 1)
-    rho_main = np.array([slope_sign(d.X[fav_all, j], main[fav_all, j]) for j in range(len(FE))])
+    rho_main_all = np.array([slope_sign(d.X[fav_all, j], main[fav_all, j]) for j in range(len(FE))])
     for r in PL:
         run = f"sq{PRIM_L}_b{PRIM_B}_p{r}"
         z = np.load(C.require(P.shap_buildings / f"{site}__{run}.npz", "10_oof_shap.py"))
@@ -70,12 +73,14 @@ for site in cfg.sites:
         frac = fav.sum() / fav_all.sum()
         for j, c in enumerate(FE):
             rows.append(dict(site=site, placement=r + 1, indicator=c, rank_main=int(rank_main[j]),
-                             rho_main_favela=rho_main[j],
+                             rho_main_all_favela=rho_main_all[j],
+                             # both correlations over the same retained favela buildings
+                             rho_main_favela=slope_sign(d.X[fav, j], main[fav, j]) if fav.sum() else np.nan,
                              rho_refit_favela=slope_sign(d.X[fav, j], S[fav, j]) if fav.sum() else np.nan,
                              favela_explained_frac=frac, n_favela_explained=int(fav.sum())))
 D = pd.DataFrame(rows)
-D["same"] = (np.sign(D.rho_main_favela) == np.sign(D.rho_refit_favela)) & D.rho_refit_favela.notna() & \
-            (D.rho_refit_favela != 0)
+D["same"] = (np.sign(D.rho_main_favela) == np.sign(D.rho_refit_favela)) & D.rho_main_favela.notna() & \
+            D.rho_refit_favela.notna() & (D.rho_refit_favela != 0)
 D["scored_first"] = D.n_favela_explained > 0
 D["scored_both"] = D.favela_explained_frac >= s.min_favela_coverage
 D.to_csv(OUT / "direction_by_site_indicator.csv", index=False)
@@ -105,7 +110,10 @@ for sc, col in (("both criteria (primary)", "scored_both"), ("first criterion on
             lines.append(f"top {k}: {kept} of {pairs} site-indicator-placement combinations; site mean {m:.2f} "
                          f"({lo:.2f}-{hi:.2f}), {n} sites")
 pd.DataFrame(summ).to_csv(OUT / "direction_summary.csv", index=False)
-lines.append("(manuscript: 74 of 81, 0.91 (0.84-0.98); 124 of 135, 0.92 (0.84-0.98))")
+lines.append("(manuscript: 74 of 81, 0.91 (0.84-0.98); 123 of 135, 0.91 (0.83-0.98))")
+scored = RUN[RUN.scored_both]
+lines.append(f"site x placement combinations scored: {len(scored)}; with every favela building of the site retained: "
+             f"{int((scored.favela_explained_frac == 1).sum())} (manuscript: 27 and 21)")
 top5 = D[D.scored_both & (D.rank_main <= max(TOPK))]
 mm = top5[~top5.same]
 mm.to_csv(OUT / "direction_mismatches.csv", index=False)
@@ -113,7 +121,7 @@ lines.append("mismatches among the five leading indicators: "
              + ", ".join(f"{k} {v}" for k, v in mm.indicator.value_counts().items()))
 always = sorted(set(top5.indicator) - set(mm.indicator))
 lines.append("indicators that keep their direction wherever they are among the five leading ones: " + ", ".join(always))
-lines.append("(manuscript: mismatches concentrate in adjacency and perimeter wall; mean interbuilding distance, "
+lines.append("(manuscript: mismatches concentrate in perimeter wall and adjacency; mean interbuilding distance, "
              "squareness and average weighted distance keep their direction everywhere)")
 (OUT / "in_text_numbers.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 for ln in lines:

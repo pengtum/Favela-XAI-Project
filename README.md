@@ -37,6 +37,7 @@ Favela-XAI-Project/
 │                             signed distance and boundary profiles, spatial CV, statistics
 ├── main/                     main-text analyses (Figs 1-5)
 │   ├── 01_features/          footprints, tessellation, 25 indicators, signed distance
+│   │   └── extraction/       extraction environment and check of the cells and indicators
 │   ├── 02_classification/    per-site XGBoost, Tree SHAP, boundary error rates
 │   ├── 03_site_signatures/   site-level importance and dominant features
 │   ├── 04_boundary_profiles/ boundary profiles and transition metrics
@@ -76,13 +77,17 @@ The versions in `environment.yml` and `requirements.txt` (Python 3.12, numpy
 2.0, pandas 3.0, scikit-learn 1.8, xgboost 2.1, shap 0.49, scipy 1.17,
 geopandas 1.1, momepy 0.11) are those with which the analyses were run and
 verified. The per-building indicator table distributed with the paper was
-computed with momepy 0.8 (geopandas 0.14, Python 3.10). Recomputing the
-tessellation-based indicators from the footprints with other library versions
-can give slightly different values. The analyses from `main/02_classification`
-onward read the 25 indicators as analysed only from that table
-(`products.features_gpkg`; SI S15 also reads the footprints and cells of
-`main/01_features` step 02 for its alternative adjacency ratio), so the
-pipeline reproduces the reported results from it.
+computed with momepy 0.8.1, libpysal 4.12.1, shapely 2.0.6 and geopandas 0.14.4
+(Python 3.12). Other library versions draw slightly different tessellation cells
+from the same footprints, so this extraction environment is fixed separately, in
+`main/01_features/extraction/requirements-extraction.txt`; in it,
+`main/01_features/extraction/check_extraction.py` regenerates the cells and the
+indicators from the footprints and compares them, building by building, with the
+values as analysed. The cells themselves are distributed with the per-building
+data. The analyses from `main/02_classification` onward read the 25 indicators as
+analysed only from that table (`products.features_gpkg`; SI S6 step 08 and SI S15
+also read the footprints and cells of `main/01_features`), so the pipeline
+reproduces the reported results from it.
 
 ## Data
 
@@ -95,7 +100,8 @@ pipeline reproduces the reported results from it.
   `paths.raw.elevation_raster` in `config.yaml`.
 - **Derived data.** The per-building data of the analysis (labels, held-out
   split, predictions, the 25 indicators, Tree-SHAP attributions and signed
-  distances, with the per-building input tables read by this code) are
+  distances, with the per-building input tables read by this code, the
+  pre-processed footprints and the tessellation cells) are
   provided to the editor and reviewers with the submission and will be
   deposited in a public repository with a DOI upon publication (see the
   paper's Data availability statement).

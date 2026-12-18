@@ -43,7 +43,7 @@ tables and figures) are written by the scripts to `outputs/`, which is not part
 of the repository. The derived per-building data of the analysis (label,
 held-out split, predictions, the 25 morphological indicators, Tree-SHAP
 attributions and signed distance to the official 2013 boundary of each of the
-188,292 buildings, with the per-building input tables read by this code) are
-provided to the editor and reviewers with the submission and will be deposited
-in a public repository with a DOI upon publication (see the paper's Data
-availability statement).
+188,292 buildings, with the per-building input tables read by this code, the
+pre-processed footprints and the tessellation cells) are provided to the editor
+and reviewers with the submission and will be deposited in a public repository
+with a DOI upon publication (see the paper's Data availability statement).
